@@ -1,0 +1,613 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+ pdftitle={A sharp asymptotic transition for GCD determinants},
+ pdfauthor={Ali Reza Motavalli},
+ pdfkeywords={GCD matrices, principal minors, prime powers, Riemann zeta function, tensors}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title{A sharp asymptotic transition for GCD determinants}
+\author{Ali Reza Motavalli\thanks{Independent researcher.}}
+\date{23 December 2026\\Unrefereed preprint, proposed version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take any nonempty finite set of positive integers. Reward a small normalized GCD determinant and charge a price for the size of the set. The exact maximum separates over the primes. Every optimizer has independent intervals of prime exponents, including at all ties. The area under the logarithm of the optimal cardinality is the logarithm of a zeta value. We also give a finite reduction at every prescribed cardinality and bound the total prime-exponent width of every minimizer. For four integers the minimizers switch, at a unique exponent, between the divisors of $6$ and the divisors of $8$, up to a common integer multiplier. The main comparison compresses arbitrary samples of a product covariance matrix along a path. This extends the previously solved squarefree problem to unrestricted prime powers. We then determine sharp first-order asymptotics of the minimum normalized GCD determinant at every cardinality, with explicit series constants on both sides of $2\alpha=1$ and Euler's constant at the transition.
+\end{abstract}
+
+\section{A product of intervals}
+
+For $\alpha>0$ and a finite set $A$ of positive integers put
+\[
+ K_\alpha(a,b)=\left(\frac{\gcd(a,b)^2}{ab}\right)^\alpha,\qquad
+ D_\alpha(A)=\det[K_\alpha(a,b)]_{a,b\in A},\qquad L(A)=-\log D_\alpha(A).
+\]
+The matrix is positive definite as shown below. All logarithms are natural. Write
+$q_p=1-p^{-2\alpha}$ and $w_p=-\log q_p$ for primes $p$.
+
+\begin{theorem}\label{t:price}
+For every $t>0$,
+\begin{equation}\label{eq:price}
+\boxed{\displaystyle
+ V_\alpha(t):=\max_{A\ne\varnothing}
+ \left\{\frac{L(A)}{|A|}-t\log |A|\right\}
+ =\sum_{p}\max_{m=1,2,\dots}
+ \left\{\left(1-\frac1m\right)w_p-t\log m\right\}.}
+\end{equation}
+Only finitely many terms are nonzero. All maximizing sets, without exception, are
+\[
+ A=d\left\{\prod_p p^{e_p}:0\le e_p<m_p,\ e_p\in\Z\right\},\qquad d\in\mathbb N_{>0},
+\]
+where each $m_p$ independently attains the corresponding maximum.
+\end{theorem}
+
+Let $N_\alpha(t)$ be the size of \emph{any} maximizing set at each price. We prove
+\begin{equation}\label{eq:area}
+ \int_0^\infty\log N_\alpha(t)\,dt =
+ \begin{cases}
+ \log\zeta(2\alpha),&\alpha>1/2,\\
+ +\infty,&0<\alpha\le 1/2 .
+ \end{cases}
+\end{equation}
+At prices where there is a tie the cardinality can be chosen either way. The integral has the same value for all choices.
+
+\clearpage
+\section{Compression along a prime}
+
+The arithmetic input is the factorization
+\begin{equation}\label{eq:kernel}
+ K_\alpha(a,b)=\prod_p (p^{-\alpha})^{|v_p(a)-v_p(b)|}.
+\end{equation}
+Separate a prime $p$. Group the labels as $i p^k$ with $p\nmid i$, $i\in S$ and $k\in F_i$, each $F_i$ a finite nonempty set of nonnegative integers. For $m_i=|F_i|$ write
+\[
+ n=\sum_i m_i,\qquad S_j=\{i\in S:m_i>j\},\qquad n_j=|S_j|\quad(j\ge0).
+\]
+
+\begin{lemma}\label{l:comp}
+Assume $S\ne\varnothing$ and each $F_i\ne\varnothing$. Replace the exponents in every fiber by $0,\ldots,m_i-1$, obtaining $A^\circ$. Then
+\begin{equation}\label{eq:comp}
+ L(A)\le L(A^\circ)=(n-|S|)w_p+\sum_{j\ge0} L(S_j).
+\end{equation}
+Equality holds precisely when each $F_i$ is an interval and, in an ordering of nonincreasing fiber lengths, each new fiber $F_i$ is contained in every preceding $F_h$ whose coefficient $c_h$ in the regression of $x_i$ on the preceding Gram vectors is nonzero (defined in the proof). In particular, one longest fiber must contain all others for the positive GCD kernel. If the lengths coincide, equality holds precisely when all the intervals coincide.
+\end{lemma}
+
+\begin{proof}
+We give a matrix comparison which also proves positive definiteness by induction on the number of primes, starting at $\{1\}$. For any positive definite $H$ on $S$ consider
+\[
+ M_{(i,k),(i',k')}=H_{ii'}C_{kk'},\qquad C_{uv}=r^{|u-v|},\quad 0<r<1 .
+\]
+For $u_1<\cdots<u_m$ the determinant of $C$ on these labels is
+\[
+ \prod_{j=2}^m(1-r^{2(u_j-u_{j-1})})\ \ge\ (1-r^2)^{m-1}.
+\]
+Indeed, subtract $r^{u_j-u_{j-1}}$ times the preceding row in decreasing order of $j$. All leading minors are positive. Equality requires successive gaps one.
+
+Take Gram vectors $x_i,y_k$ for $H,C$ respectively. Insert fibers in decreasing order of length. If $T$ consists of the preceding indices, decompose
+\[
+ x_i=\sum_{h\in T}c_h x_h+z,\qquad z\perp\operatorname{span}\{x_h:h\in T\},
+ \qquad b=\|z\|^2=\frac{\det H_{T\cup\{i\}}}{\det H_T}.
+\]
+Project $x_i\otimes y_k$ off the preceding sample. Its residual is $z\otimes y_k$ plus the residual of the sum, orthogonal to the first component. The new Schur complement is $bC_{F_i}$ plus a positive semidefinite matrix. Hence the sample remains positive definite and its determinant grows by a factor at least
+\[
+ b^{m_i}\det C_{F_i}\ \ge\ b^{m_i}(1-r^2)^{m_i-1}.
+\]
+For the first inequality equality means that the additional matrix vanishes. Indeed conjugating by $(bC_{F_i})^{-1/2}$ reduces this to $\det(I+P)=1$ for $P\ge0$. Independence of the product vectors $x_h\otimes y_k$ (on the union of the finite exponent sets) makes this equivalent to $F_i\subseteq F_h$ for every $h$ with $c_h\ne0$. More explicitly, the coefficients of the unique expansion of the projected sum must vanish at every product-basis position outside the preceding sample. Thus the two determinant inequalities are equalities at every step exactly under the stated interval and regression-support conditions.
+
+Multiply over the insertions. Each $b$ occurs once for every $j<m_i$, so the ratios telescope separately in each layer. We obtain
+\[
+ \det M\ge (1-r^2)^{n-|S|}\prod_{j\ge0}\det H_{S_j}.
+\]
+Only nonempty layers matter, with the empty determinant set to one. Initial intervals give equality in both comparisons. Suppose $H$ has no zero entries and equality holds. After the first insertion every regression vector $(c_h)$ has at least one nonzero coefficient: otherwise $x_i$ would be orthogonal to all preceding $x_h$. Thus the new fiber is contained in an earlier one. Induction gives containment in the first (longest) fiber, and when lengths agree all fibers coincide. Finally take $H=K_\alpha|_S$ and $r=p^{-\alpha}$ in \eqref{eq:kernel}.
+\end{proof}
+
+\lead{Scope of the comparison}
+This proof is included to keep track of equality on arbitrary samples. The comparison of successive determinants is related to Yamada's block inequality \cite[Theorem 5.1]{yamada} and the equality test to the Schur complement comparison in \cite[Theorem 2.1]{zyc}. The nested determinant itself is covered by Hilberdink \cite[Proposition 4.4]{hilb} and the further quasi-Kronecker product determinant evaluation \cite[Theorem 6]{hilb2}. See also \cite{plum} on sparse grids.
+
+\section{Paying for the number of labels}
+
+Write $R_p(m)=(1-1/m)w_p-t\log m$ and $u_p=\max_m R_p(m)$. The one-dimensional choice has a particularly simple rule. Set
+\[
+ J_m=t\,m(m+1)\log(1+1/m),\qquad m\ge1.
+\]
+Then $R_p(m+1)-R_p(m)=(w_p-J_m)/(m(m+1))$. The bounds $tm<J_m<t(m+1)$ follow by integrating $1/x$ from $m$ to $m+1$. Thus $J_m$ increases strictly. Choose the first $m$ with $w_p\le J_m$, and allow also $m+1$ exactly at equality. In particular $u_p=0$ precisely when
+\begin{equation}\label{eq:cut}
+ w_p\le 2t\log 2 \qquad\Longleftrightarrow\qquad
+ p\ge(1-2^{-2t})^{-1/(2\alpha)} .
+\end{equation}
+Beyond the cutoff only length one is possible. At the cutoff lengths one and two both work.
+
+\lead{The cost of unequal fibers}
+In the diagram of cells $(i,j)$, $0\le j<m_i$, put
+\[
+ I=n\log n-\sum_i m_i\log m_i-\sum_j n_j\log n_j
+\]
+with $0\log 0=0$. For $n>0$ this is $n$ times the mutual information of row and column under uniform sampling. In particular
+\begin{equation}\label{eq:hole}
+ I=\sum_{i,j<m_i}\log\frac{n}{m_i n_j}
+ \ \ge\ \frac1n\sum_i m_i\sum_{j\ge m_i} n_j .
+\end{equation}
+Here the first sum means all occupied cells. Apply $-\log x\ge1-x$ to $x=m_i n_j/n$ and use $\sum_{i,j}m_i n_j=n^2$. Thus $I=0$ exactly for equal row lengths. This bound is the two-dimensional missing-mass estimate from \cite[Claim 10]{efky}.
+
+\begin{proof}[Proof of Theorem \ref{t:price}]
+First restrict the primes to a finite set $P$. Write $V_P=\sum_{p\in P}u_p$ and
+\[
+ \Delta_P(A)=n(V_P+t\log n)-L(A)
+\]
+for $n=|A|$, with deficit zero for the empty set. We claim that $\Delta_P\ge0$. The empty sample has zero deficit, so assume $A\ne\varnothing$. For $P$ empty only the label $1$ is available. Otherwise separate any $p\in P$ as in Lemma \ref{l:comp}, and put $P'=P\setminus\{p\}$. Direct substitution gives the exact decomposition
+\begin{align}
+ \Delta_P(A)
+ &= L(A^\circ)-L(A)+\sum_j\Delta_{P'}(S_j) \notag\\
+ &\quad+\sum_i m_i\bigl(u_p-R_p(m_i)\bigr)+tI .\label{eq:gap}
+\end{align}
+Indeed, the two sums of sizes both equal $n$, and $\sum_i(m_i-1)=n-|S|$. The four terms are nonnegative by compression, induction, the definition of $u_p$, and \eqref{eq:hole}.
+
+If equality holds for nonempty $A$, all lengths equal a common maximizing $m$. The equality clause of Lemma \ref{l:comp} forces one interval in every fiber, at the same position. All nonempty layers are $S$, which must itself attain equality. Induction proves the box description. Conversely these conditions make each term zero.
+
+Finally choose $P$ to contain all primes up to the explicit prime cutoff in \eqref{eq:cut}. For any proposed set adjoin its remaining prime factors. This leaves the bound unchanged and allows only singleton intervals on the added coordinates. The interval starting points are precisely the exponents of the common multiplier $d$. A box with all starting points zero attains the bound.
+\end{proof}
+
+\begin{corollary}\label{c:stable}
+For any chosen prime coordinate, let $\delta=V_\alpha(t)-L(A)/n+t\log n$. Then
+\[
+ \delta\ge \sum_i\frac{m_i}{n}\bigl(u_p-R_p(m_i)\bigr)
+        +\frac{t}{n^2}\sum_i m_i\sum_{j\ge m_i}n_j .
+\]
+In particular $\delta<t/n^2$ forces equal nonempty fiber lengths along every prime.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:gap} on an enlarged support and drop its first two terms. If two lengths differ then at least one missing cell has positive integer weight $m_i n_j$.
+\end{proof}
+
+The conclusion concerns lengths. For example, the set $\{1,2,6,12\}$ has two intervals of length two in the $2$-coordinate, but with different starts. At $\alpha=1/2$ its determinant is $1/6$, while that of $\{1,2,3,6\}$ is $1/9$. Alignment is a separate part of the determinant argument.
+
+\section{The area identity}
+
+\begin{theorem}\label{t:area}
+Equation \eqref{eq:area} holds for every selection of optimizing sets. The limits at zero and infinity are independent. Moreover,
+\[
+ \inf_{A\ne\varnothing} D_\alpha(A)^{1/|A|}
+ =\begin{cases}
+  1/\zeta(2\alpha),&\alpha>1/2,\\
+  0,&0<\alpha\le 1/2 .
+ \end{cases}
+\]
+No finite nonempty set attains the infimum.
+\end{theorem}
+
+\begin{proof}
+On a finite prime support $P$, Lemma \ref{l:comp} and induction give
+\[
+ L(A)\le |A|\sum_{p\in P}w_p .
+\]
+Here we used $\sum_j n_j=n$ and bounded $(n-|S|)w_p$ by $nw_p$. On a box with $k$ choices in every coordinate the normalized value $L(A)/|A|$ is exactly $(1-1/k)\sum_{p\in P}w_p$. Let $k$ tend to infinity and enlarge $P$. The infimum follows by the Euler product for $2\alpha>1$. Otherwise $w_p\ge p^{-2\alpha}\ge1/p$ and the sum diverges. Positivity rules out attainment in the divergent case. In the convergent case a finite support omits a strictly positive term.
+
+For each fixed sample the objective tends to $L(A)/|A|$ as $t\downarrow0$. Taking a supremum first gives an upper bound, and fixing any one sample gives the matching lower limit after taking the supremum. Thus
+\[
+ V_\alpha(0+)=\sup_{A\ne\varnothing} L(A)/|A| .
+\]
+In the other direction $V_\alpha(t)=0$ once $2t\log2\ge w_2$.
+
+Put $g(t)=\log N_\alpha(t)$. For $0<x<y$, testing the optimizer at each price against the other gives
+\[
+ (y-x)g(y)\le V_\alpha(x)-V_\alpha(y)\le(y-x)g(x).
+\]
+Consequently $g$ is nonincreasing. On any compact interval $[a,b]$ of positive prices, the upper and lower sums squeeze the telescoping middle expression. Their difference for $2^k$ equal subintervals is $(b-a)(g(a)-g(b))/2^k$. Therefore
+\[
+ \int_a^b g(t)\,dt=V_\alpha(a)-V_\alpha(b).
+\]
+The two endpoint limits give \eqref{eq:area}.
+\end{proof}
+
+The finite support bound also follows from the torus determinant inequality of Guo, Li and Zhou \cite[Theorem 1.6]{glz} applied to a product of Poisson kernels. The unpenalized infimum is therefore not by itself a novelty claim. The extra information in \eqref{eq:price} is the complete optimization at each positive price. No analytic continuation of the Euler product enters the calculation.
+
+\clearpage
+\section{An exact finite problem at fixed size}
+
+The price problem identifies fixed-size minimizers whenever a maximizing box has the required size. To treat every size we use a different consequence of compression. Index the primes by $p_0=2,p_1=3,\ldots$.
+
+\begin{theorem}\label{t:fixed}
+Let $\mathcal C_n$ consist of the $n$-element sets of positive integers closed under taking divisors and such that the primes they contain form an initial segment. Then
+\begin{equation}\label{eq:fixed}
+ \boxed{\displaystyle \min_{|A|=n} D_\alpha(A)
+      =\min_{B\in\mathcal C_n}\prod_{a\in B}\prod_{p\mid a} (1-p^{-2\alpha}) .}
+\end{equation}
+For $n\ge1$ the largest integer appearing anywhere in $\mathcal C_n$ is exactly
+\[
+ U_n=\max\bigl(\{1\}\cup\{p_j^{\,n-j-1}:0\le j<n-1\}\bigr).
+\]
+Each prime divisor of $a$ contributes once in \eqref{eq:fixed}. At $n=0$ the minimum is one.
+\end{theorem}
+
+\begin{proof}
+Start with an arbitrary $A$. Among sets $B$ of the same size with $L(B)\ge L(A)$ choose one with smallest sum of elements. This is possible by well ordering, before knowing that a determinant minimum exists.
+
+Compressing any prime as in Lemma \ref{l:comp} preserves cardinality and can only increase $L$. Unless every fiber starts at zero and has no gaps, it strictly decreases the sum of the labels. Indeed, the $j$th smallest exponent (starting at $j=0$) is at least $j$. Hence $B$ is closed under division by any prime factor, and consequently under taking divisors.
+
+Suppose a prime $p\in B$ has a smaller missing prime $q$. No element is divisible by $q$. Replacing every $i p^k$ by $i q^k$ is injective, strictly decreases the sum and preserves the layer sets. Formula \eqref{eq:comp} increases $L$ by $(n-|S|)(w_q-w_p)>0$, a contradiction.
+
+For a divisor-closed set all fibers are initial intervals, and all layers are again divisor-closed. Formula \eqref{eq:comp} therefore gives
+\[
+ L(B)=\sum_{a\in B}\sum_{p\mid a}w_p
+\]
+by induction on the prime support, since $n-|S|$ counts the multiples of $p$. This is also the classical Smith evaluation after diagonal normalization.
+
+To bound $x>1$ in $B$, let $p_j$ be its largest prime factor and let $s$ count its prime factors with multiplicity. Successively divide by prime factors, leaving one copy of $p_j$ to the end. We see $s$ distinct multiples of $p_j$, as well as $1$ and the $j$ smaller primes. Thus $x\le p_j^s\le p_j^{n-j-1}$. This proves finiteness and \eqref{eq:fixed}. Each displayed power occurs by taking its divisors together with the $j$ smaller primes. For $n=1$ take $\{1\}$.
+\end{proof}
+
+
+\clearpage
+\section{Sharp asymptotics at every cardinality}\label{s:asymptotic}
+
+The exact positive-price problem gives more than the optimum on a special
+sequence of rectangular sets. Define the maximum logarithmic loss per
+integer at fixed cardinality,
+\[
+ M_\beta(n)=\max_{|A|=n}\frac{-\log D_{\beta/2}(A)}{n},
+ \qquad \beta>0,\quad n\ge1.
+\]
+Its existence follows from the finite reduction above.
+For $j\ge1$ put
+\[
+ h_j=j(j+1)\log(1+1/j),\qquad
+ A_\beta=\sum_{j\ge1}\log(1+1/j)h_j^{-1/\beta},\qquad
+ s_\beta(n)=\frac{(\log n)^{1-\beta}}{(\log\log n)^\beta}.
+\]
+Here $j<h_j<j+1$ and $\log(1+1/j)<1/j$, so the series is positive and
+converges by comparison with $\sum j^{-1-1/\beta}$.
+When $\beta=1$ the summand is $1/(j(j+1))$, whence $A_1=1$.
+
+\begin{theorem}[Sharp determinant transition]\label{t:sharp}
+As $n\to\infty$ through all positive integers, the following limits hold:
+\begin{align*}
+ \frac{\log\zeta(\beta)-M_\beta(n)}{s_\beta(n)}
+     &\longrightarrow \frac{A_\beta^\beta}{\beta-1} &&(\beta>1),\\
+ \frac{M_\beta(n)}{s_\beta(n)}
+     &\longrightarrow \frac{A_\beta^\beta}{1-\beta} &&(0<\beta<1),\\
+ M_1(n)-\log\log\log n &\longrightarrow \gamma &&(\beta=1).
+\end{align*}
+The logarithms in these limits are evaluated for sufficiently large $n$.
+In particular the normalized critical determinant has minimum
+asymptotic to $e^{-\gamma}/\log\log n$.
+\end{theorem}
+
+\begin{proof}
+Choose the smaller of the two optimal side lengths if a prime lies at
+a tie. Call the resulting divisor box $B(t)$, write $N(t)=|B(t)|$,
+$V(t)=V_{\beta/2}(t)$, and $Q(t)=L(B(t))/N(t)$.
+The threshold rule in Section 3 gives, with $w_p=-\log(1-p^{-\beta})$,
+\[
+ m_p(t)=1+\#\{j\ge1:w_p>t h_j\},\qquad
+ V(t)=Q(t)-t\log N(t).
+\]
+Put $x=t^{-1/\beta}$, $y_j=(1-e^{-t h_j})^{-1/\beta}$,
+and let $\pi_{<}(y)$ count primes strictly below $y$.
+Since $\log m=\sum_{j<m}\log(1+1/j)$, then
+\begin{equation}\label{eq:logN-asymptotic}
+ \log N(t)=\sum_{j\ge1}\log(1+1/j)\pi_{<}(y_j).
+\end{equation}
+All nonzero terms satisfy $t h_j\le w_2$.
+For each fixed $j$, $y_j/x\to h_j^{-1/\beta}$, and
+$\log y_j/\log x\to1$. The ordinary prime number theorem, including
+the strict-count variant (which differs from the ordinary count by at
+most one), gives the corresponding termwise limit after multiplying by
+$\log x/x$.
+
+For completeness the interchange with the series is uniform. On active
+indices, $t h_j\le w_2$, the elementary inequalities
+$u/(1+u)\le 1-e^{-u}\le u$ imply
+$x h_j^{-1/\beta}\le y_j\le x(1+w_2)^{1/\beta}h_j^{-1/\beta}$.
+Whenever the prime count is nonzero, $y_j\ge2$.
+A global Chebyshev bound $\pi(y)\le C y/\log y$ for $y\ge2$ follows from
+the prime number theorem and boundedness on compact intervals. Moreover
+$\log x\le\log y_j+\beta^{-1}\log h_j$, so that
+$\log x/\log y_j\le1+(\beta\log2)^{-1}\log(j+1)$.
+Thus the normalized summands in \eqref{eq:logN-asymptotic}
+are bounded by a constant times
+$(1+\log j)j^{-1-1/\beta}$ (adjust the constant for $j=1$).
+Termwise convergence and summability give
+\begin{equation}\label{eq:box-card-asymptotic}
+ \log N(t)\sim A_\beta\frac{x}{\log x}
+  =\beta A_\beta\frac{t^{-1/\beta}}{\log(1/t)}.
+\end{equation}
+
+For $\beta\ne1$, let
+$H(t)=t^{1-1/\beta}/\log(1/t)$ for $0<t<1$.
+The area identity on any interval $[a,b]\subset(0,1)$ is
+$V(a)-V(b)=\int_a^b\log N(t)\,dt$.
+Differentiation gives exactly
+\[
+ H'(t)=\frac{t^{-1/\beta}}{\log(1/t)}
+       \left(1-1/\beta+\frac{1}{\log(1/t)}\right).
+\]
+Hence $\log N(t)/H'(t)\to \beta A_\beta/(1-1/\beta)$.
+If $\beta>1$, compare $\log N(t)$ with upper and lower multiples of
+$H'(t)$ on a sufficiently small positive interval. Integrate and pass
+to zero at its left endpoint using $H(0+)=0$ and
+$V(0+)=\log\zeta(\beta)$, then squeeze. If $\beta<1$, $H(t)\to+\infty$
+and $H'(t)<0$ eventually. Reverse the derivative inequalities, integrate
+from $t$ to a fixed small endpoint and divide by $H(t)$; the fixed
+constants vanish. Together these arguments give
+\[
+ \frac{\log\zeta(\beta)-V(t)}{H(t)}\to
+ \frac{\beta A_\beta}{1-1/\beta}\quad(\beta>1),\qquad
+ \frac{V(t)}{H(t)}\to-\frac{\beta A_\beta}{1-1/\beta}\quad(\beta<1).
+\]
+By \eqref{eq:box-card-asymptotic}, $t\log N(t)/H(t)\to\beta A_\beta$.
+The same expressions with $Q(t)$ replacing $V(t)$ therefore have
+limits $\beta A_\beta/(\beta-1)$ and $\beta A_\beta/(1-\beta)$,
+respectively.
+
+For $\beta=1$ put $P(t)=(1-e^{-2t\log2})^{-1}$ and
+$S(t)=\sum_{p\le P(t)}-\log(1-1/p)$.
+We have $(2t\log2)^{-1}\le P(t)\le(2t\log2)^{-1}+1$.
+Optimality of the side length against its successor gives
+$w_p\le t h_{m_p}$, so $w_p/m_p\le2t$.
+Counting every prime at the cutoff, including a potential tie whose
+chosen size is one, gives
+\[
+ S(t)-2t\pi(P(t))\le Q(t)\le S(t).
+\]
+Mertens' third theorem gives $S(t)-\log\log (1/t)\to\gamma$.
+The missing fraction $2t\pi(P(t))$ tends to zero by the prime number
+theorem. Since $t\log N(t)\to0$ by \eqref{eq:box-card-asymptotic}, both
+$Q$ and $V$ have the same additive critical limit.
+
+It remains essential to pass from boxes to all cardinalities. The
+variational upper bound is $M_\beta(n)\le V(t)+t\log n$.
+For any box $B(t)$ of size $N\le n$, write $n=qN+r$ with $0\le r<N$.
+Lift $q$ identical layers of $B(t)$ along a fresh prime, and use
+monotonicity of the maximum \emph{total} loss to fill the remaining
+$r$ positions. The layer formula gives total loss at least $q L(B(t))$.
+Consequently
+\begin{equation}\label{eq:pack-asymptotic}
+ (1-N/n)Q(t)\le M_\beta(n).
+\end{equation}
+This uses $Q(t)\ge0$; no monotonicity of the average loss is assumed.
+
+For fixed $c>0$ take
+$x_n(c)=c\log n\log\log n/A_\beta$, $t_n(c)=x_n(c)^{-\beta}$.
+Then $\log x_n(c)/\log\log n\to1$, and
+\[
+ \frac{\log N(t_n(c))}{\log n}\to c,\quad
+ \frac{H(t_n(c))}{s_\beta(n)}\to
+ \frac{(c/A_\beta)^{1-\beta}}{\beta},\quad
+ \frac{t_n(c)\log n}{s_\beta(n)}=(c/A_\beta)^{-\beta}.
+\]
+For $c=1$ the variational upper bound gives the claimed side of
+each limit in the theorem. The algebra uses
+$A_\beta(c/A_\beta)^{1-\beta}=c^{1-\beta}A_\beta^\beta$.
+For $c=1-\delta$, with fixed $0<\delta<1$, the first displayed limit gives
+$N(t_n(c))\le n^{1-\delta/2}$ for all large $n$.
+For $\beta<1$, the factor $1-N/n$ in \eqref{eq:pack-asymptotic} tends to
+one. For $\beta>1$, $Q(t_n(c))$ stays bounded and
+$n^{-\delta/2}/s_\beta(n)\to0$ since powers of logarithms are dominated
+by positive powers of $n$. The resulting opposite limiting bound has
+coefficient $c^{1-\beta}A_\beta^\beta/|1-\beta|$.
+Let $\delta\downarrow0$.
+At $\beta=1$ take $c=1$ for the upper bound and $c=1/2$ for packing.
+Then $\log\log x_n(c)-\log\log\log n\to0$, while
+$N(t_n(c))Q(t_n(c))/n\to0$ for $c=1/2$ because
+$Q(t_n(c))=O(\log\log\log n)$ and $N/n\le n^{-1/4}$.
+This proves the critical additive limit. Exponentiating its negative
+yields the stated normalized determinant equivalent.
+\end{proof}
+
+The result determines a rate of approach to the zeta endpoint when
+$\beta>1$ and a divergent fixed-size law below and at the transition.
+It does not identify every fixed-cardinality minimizer. In particular
+it involves prime powers of unbounded exponent, rather than a restriction
+to squarefree integers. The critical constant uses Mertens' theorem, not
+a formal assumption about the error term in the prime number theorem.
+
+\section{All fixed-size minimizers}
+
+The finite compression theorem gives a small witness for the minimum, but
+does not by itself give a bound for every minimizer. The equality case
+gives a stronger restriction. Write $p_j$ for the prime of index $j$
+and define
+\[
+ B_n=\prod_{0\le j<n-1}p_j^{\,n-1-j}.
+\]
+An empty product is one. For a finite nonempty set $X$ put
+$m_p(X)=\max_{x\in X} v_p(x)$.
+
+\begin{theorem}\label{t:ties}
+Let $A$ minimize $D_\alpha$ among sets of cardinality $n\ge1$ and put
+$X=A/\gcd(A)$. Then:
+\begin{enumerate}
+\item For every prime $p$, the exponents of the members of $X$ range over
+the whole interval $0$ through $m_p(X)$, realized in a single fiber.
+\item The prime factors occurring in $X$ form an initial segment
+of the primes. Furthermore
+\begin{equation}\label{eq:mass}
+\boxed{\displaystyle
+   \sum_p m_p(X)=\Omega(\operatorname{lcm}(X))\le n-1,}
+\end{equation}
+where $\Omega$ counts prime factors with multiplicity.
+\item Every $x\in X$ divides $B_n$. Hence all minimizers, modulo a
+common multiplier, are obtained from a finite search: take the
+$n$-element subsets $X$ of the divisors of $B_n$ having gcd one and
+$\sum_p m_p(X)\le n-1$, and retain exactly those with determinant
+equal to the known minimum in Theorem \ref{t:fixed}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Common scaling does not change the normalized kernel, so $X$ is
+also a minimizer. Compression of any prime cannot improve it,
+hence Lemma \ref{l:comp} holds with equality. All its fibers are
+contained in one interval occurring as a fiber. Since some member
+of $X$ is coprime to $p$, the interval starts at zero. This proves
+the first assertion.
+
+Suppose $q<p$ is a missing prime while $p$ occurs. Compress along
+$p$ and then replace that axis by $q$. The layers are unchanged and
+the loss increases by $(n-|S|)(w_q-w_p)>0$, since one fiber has at
+least two terms. This contradicts optimality.
+
+For the bound on the total width consider the finite set of thresholds
+\[
+ T=\{(p,k):p\text{ prime},\ 0\le k<m_p(X)\}.
+\]
+Send each $x\in X$ to the vector $v(x)$ with coordinates
+$v(x)_{p,k}=\mathbf 1_{v_p(x)>k}$ in $\mathbb Q^T$.
+For every $(p,k)\in T$ the first assertion supplies
+$x,y\in X$ with $y=px$ and $v_p(x)=k$. Their vectors differ by
+exactly the unit vector at $(p,k)$. Thus the span of the $n-1$
+differences $v(x)-v(x_0)$, for a fixed $x_0\in X$, contains every
+coordinate unit vector. Its dimension is at least $|T|$ and at
+most $n-1$. This proves \eqref{eq:mass}; the equality with
+$\Omega(\operatorname{lcm}(X))$ follows from the definition of the
+least common multiple.
+
+There are at most $n-1$ active primes, each among the first $n-1$.
+If $p_j$ is active, each of its $j$ smaller primes contributes at
+least one to \eqref{eq:mass}; thus $m_{p_j}(X)\le n-1-j$. Consequently
+every element divides $B_n$. The prime-coordinate reflection
+$v_p(x)\mapsto m_p(X)-v_p(x)$ preserves all pairwise exponent
+distances, hence the kernel and the minimum. It preserves primitivity
+as well. The finite search can therefore identify reflected shapes
+if desired. Conversely a candidate retained by the determinant
+test has precisely the unrestricted minimum, and multiplying the
+set by any positive integer preserves that value. This proves
+the finite description, including all ties. For $n=1$ the sole
+primitive set is $\{1\}$.
+\end{proof}
+
+The exponent-width inequality is sharp, for example for the minimizing
+three-element progression $\{1,2,4\}$. It is not
+a claim that every optimum is itself divisor-closed. The finite
+search for minimum values in Theorem \ref{t:fixed} is usually
+smaller, while Theorem \ref{t:ties} controls every equality case.
+
+\clearpage
+\section{Four integers}
+
+\begin{theorem}\label{t:four}
+For $1\le n\le3$ the minimum is $q_2^{\,n-1}$, attained only by $d\{2^j:0\le j<n\}$ where $d$ is a positive integer. For four integers
+\[
+ \min_{|A|=4} D_\alpha(A)=\min\{q_2^3,\ q_2^2 q_3^2\}.
+\]
+There is a unique positive $a_*$ satisfying
+\[
+ (3/2)^{2a_*}+(1/3)^{2a_*}=2,\qquad \tfrac12<a_*<1.
+\]
+For $\alpha<a_*$ all minimizers are $d\{1,2,3,6\}$. For $\alpha>a_*$ all are $d\{1,2,4,8\}$. At the transition both families occur and exhaust the minimizers.
+\end{theorem}
+
+\begin{proof}
+Work on any finite ordered list of primes, with decreasing weights $w>v>u>\cdots$. Pad with zero weights if needed in the upper bounds. For samples of sizes $0,1,2,3,4$ we claim the respective upper bounds on $L$ are
+\[
+ 0,\quad 0,\quad w,\quad 2w,\quad \max(3w,2w+2v).
+\]
+Induct on the list, the empty case being immediate. Separate its first prime. Use \eqref{eq:comp} and the inductive bounds on the layers. For size two the row lengths $2$ and $1+1$ give $w$ and $v$. For size three, $3$, $2+1$ and $1+1+1$ give $2w$, $w+v$ and $2v$. For size four we get
+\[
+\begin{array}{c|ccccc}
+\text{row lengths}&4&3+1&2+2&2+1+1&1+1+1+1\\ \hline
+\text{bound}&3w&2w+v&2w+2v&w+2v&\max(3v,2v+2u).
+\end{array}
+\]
+Only $4$ and $2+2$ can attain the maximum. For the original sample take a list containing its support and beginning with $2,3,5$ in prime order. In the case $4$, the sole row must be a consecutive interval. In the case $2+2$, the two rows must coincide as consecutive intervals, and the two base labels must solve the size-two problem with $3$ first. Thus their ratio is $3$. Conversely these shapes attain their displayed values by Lemma \ref{l:comp}, since common scaling preserves the kernel.
+
+Now $w_2\ge2w_3$ exactly when $(3/2)^{2\alpha}+(1/3)^{2\alpha}\ge2$. The left side is strictly convex, equals two at zero, lies below two at $1/2$ and above two at one. This gives the asserted switch and uniqueness.
+\end{proof}
+
+For example, at $\alpha=1/2$ the competing values are $1/8$ and $1/9$. At $\alpha=1$ they are $27/64$ and $4/9$. This also shows why the exponent must enter the unrestricted problem.
+
+\clearpage
+\section{Shared labels and related work}
+
+\begin{proposition}\label{p:labels}
+Let $k$ be a positive integer and $M$ a common positive multiple of all $a^k$, $a\in A$. There are diagonal matrices of rank $a^k$ and unit Frobenius norm on the same $M$ labels whose Gram determinant is $D_{k/2}(A)$.
+\end{proposition}
+
+\begin{proof}
+For $d\mid M$ take $E_d=\{i:0\le i<M,\ M\mid id\}$. It consists of the $d$ multiples of $M/d$ in the indicated range. The divisibility test gives $E_d\cap E_e=E_{\gcd(d,e)}$. Put $X_a=a^{-k/2}\operatorname{diag}(\mathbf 1_{E_{a^k}})$. Its rank and norm are immediate, and
+\[
+ \langle X_a,X_b\rangle_F
+ =\frac{|E_{a^k}\cap E_{b^k}|}{(ab)^{k/2}}
+ =\frac{\gcd(a,b)^k}{(ab)^{k/2}}=K_{k/2}(a,b).\qedhere
+\]
+\end{proof}
+
+The shared-label truncation calculation in \cite{atg} gives squared cosine $r/q$ for $r$ retained labels out of $q$. The present construction permits arbitrary intersections of cyclic subgroups. Combining local contributions was suggested by \cite{adelic}. Here the rank parameter $k=1$ selects the four-label rectangular optimum, while integers $k\ge2$ select the line optimum, because $1/2<a_*<1$. The elementary shared-label model illustrates the determinant theorem; it does not establish an arithmetic tensor geometry comparison theorem or a tensor-network conversion bound. At $k=0$ all the diagonal matrices coincide. The optimization assumes $\alpha>0$ throughout.
+
+\lead{Earlier evaluations}
+The factor-closed formula in Theorem \ref{t:fixed} belongs to the line of work of Smith, Li, Haukkanen--Wang--Sillanp\"a\"a and others \cite{smith,li,hws,ast}. Their evaluations and the poset framework explain what happens after compression. A lower bound obtained by selecting the original labels in a divisor expansion depends on the actual labels. A common new prime multiplier changes that bound but preserves $K_\alpha$. The question in \eqref{eq:fixed} allows all label sets of a given size. The earlier squarefree result \cite{primecube} uses the identical normalized kernel but only squarefree sets. Its Theorem 1.1 proves the binary minimum at every cardinality; its limiting theorem already establishes the transition, with the squared $n$th root of the squarefree minimum converging to $\zeta(2\alpha)^{-1}$ above the threshold and zero at or below it. The further question at the end of its dyadic-distance section explicitly leaves arbitrary prime powers open. Repeated prime powers are permitted here, and the preferred finite shape depends on the exponent. The present paper extends the compression method and obtains the price law, area identity, all-minimizer exponent bound and the sharp all-cardinality asymptotics of Theorem~\ref{t:sharp}, not a second statement of the squarefree theorem. For the related optimization of GCD \emph{sums}, see \cite{bs}.
+
+\lead{Products and entropy}
+On divisor-closed sets $L$ is a weighted count of internal edges in the prime exponent grid. Product isoperimetry and entropy have an extensive literature \cite{ac,ds,lr,bl}. Rank-increasing, rank-constant weighted downsets in products of two finite chains are treated by Kuzmanovski and Radcliffe \cite{kr}; our weights depend on the individual prime coordinates. Once such an edge interpretation is available, the one-coordinate price bound is a direct application of conditional entropy. Arbitrary samples require additional control. For instance $\{1,6\}$ has no grid edges but has determinant $5/6$ at $\alpha=1/2$. The product kernel is also a symmetric separating-set kernel of the type in Varchenko determinant theory \cite{hkk,hky}. Samples need have no paths between their vertices.
+
+\lead{Asymptotic comparison}
+The multiplicative Toeplitz determinants of Hilberdink \cite{hilb,hilb2}
+and the first Szeg\H{o} limit theorem of Guo, Li and Zhou \cite{glz}
+provide the limiting geometric-mean context. In particular, Guo--Li--Zhou's Theorems 1.6 and 1.7 imply the unpenalized supercritical infimum by finite products of Poisson kernels and growing rectangular samples; the mean logarithm of a Poisson kernel with parameter $p^{-\alpha}$ is $\log(1-p^{-2\alpha})$. Their Theorem 1.12 concerns a prescribed initial integer segment. A limit along prescribed
+truncations or F\o lner sets is not an extremal rate over all
+sets of cardinality $n$. The new assertion in Theorem~\ref{t:sharp}
+is the exact coefficient and scale of the all-cardinality optimum,
+including the critical additive constant, not the classical prime
+number theorem or Mertens' theorem. This comparison does not settle
+historical priority.
+
+\lead{Scope}
+Formula \eqref{eq:fixed} finds a minimizer at each size and Theorem \ref{t:ties} gives an exhaustive finite test for all ties. A closed-form description of the minimizing shapes for general $n$ remains open. The cutoff $U_n$ is sharp for the compressed candidate family and need not be reached by a minimizer.
+
+\section{Verification}
+The three asymptotic limits of Theorem~\ref{t:sharp} are \texttt{PrimeGrid.supercritical\_all\_sizes}, \texttt{PrimeGrid.subcritical\_all\_sizes}, and \texttt{PrimeGrid.critical\_all\_sizes}. Their proofs use the pinned Lean library PrimeNumberTheoremAnd \cite{pntlean} for the prime number theorem and Mertens' third theorem, with no additional unproved hypotheses. A fresh combined audit compiled all 68 source roots (62 local and six external), checked 316 statements and axiom lists, replayed all 68 roots in the native checker, and replayed 77,234 declarations in an initially empty Lean kernel environment with zero skips. It also checked exact ownership of 858 local declarations. The direct determinant $n$th-root corollary is checked by \texttt{critical\_det\_all\_sizes}.
+
+{\raggedright The accompanying Lean development uses mathlib and starts from the matrix entries in Section 1. The main statements are \texttt{global\_max\_explicit}, \texttt{global\_box\_iff}, \texttt{deficit\_stability}, \texttt{improper\_area\_zeta}, \texttt{improper\_area\_diverges}, \texttt{fixed\_size}, \texttt{gridCut\_sharp}, \texttt{small\_det\_classification}, \texttt{four\_threshold} and \texttt{labelModel\_exists}. The all-minimizer extension is checked by \texttt{compress\_longest\_fiber}, \texttt{optimal\_prime\_projection}, \texttt{optimal\_no\_missing\_smaller}, \texttt{optimal\_threshold\_rank}, \texttt{optimal\_exponent\_mass}, \texttt{optimal\_lcm\_omega}, \texttt{primitive\_representative} and \texttt{all\_fixed\_minimizers}. The primitive condition is that no prime divides every member. Box membership uses successive lifts through integer intervals. The Lean identifier \texttt{exponentWidth} is the maximal prime exponent, not the difference of maximum and minimum in general; on primitive sets the minimum vanishes. The sharper search bound uses \texttt{optimal\_exponent\_index} and \texttt{optimal\_primitive\_sharper\_dvd}.\par}
+The full Lean source and a claim-to-declaration map accompany the manuscript. Statement and axiom excerpts alone cannot check the fidelity of custom definitions; the source and the printed definitions in the proof archive are essential. We report actual native and empty-kernel replay results in the accompanying verification report, with the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The import pins record the exact local environment. The six required PrimeNumberTheoremAnd modules are rebuilt from pinned source with an explicitly documented compatibility patch; the installed Mathlib objects are reused. The prime number theorem transfer is adapted from the OpenAI math source with attribution.
+
+As an independent arithmetic check we computed $\det[\gcd(a,b)^k]/(\prod a)^k$ by fraction-free elimination for every set of one through four labels in $\{1,\ldots,32\}$ and $k=1,2,3,4$. All 165\,792 values and equality tests agreed with Theorem \ref{t:four}. Further tests on a $3\times3\times2$ grid and on divisor-closed candidates are supplied with the source. A separate rational elimination implementation also verified 284,211 coordinate compression comparisons, including 41,483 equality cases, and checked 140 matches with the unrestricted minima on a finite grid against the new equality constraints. These finite tests are separate from the proofs.
+
+\lead{Acknowledgment}
+Ali Reza Motavalli initiated and scoped the research programme and reports reviewing selected references for methodological understanding and comparison during the programme. OpenAI Codex developed the initial derivations, literature research, computations, formal proofs and drafting; a separate OpenAI assistant rebuilt the proofs, developed the all-minimizer extension and the sharp all-cardinality asymptotic proofs, formalized and checked them against the underlying statements. Google Gemini Neon High AI provided separate adversarial reviews, suggested the sharper search bound and contributed to developing and independently checking the asymptotic argument and its literature context. Its assessment is not Lean verification or human peer review. There has been no independent human peer review. The accompanying priority report records searches and their limitations; a negative search cannot establish historical priority.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\raggedright
+\bibitem{pntlean} PrimeNumberTheoremAnd contributors, \emph{PrimeNumberTheoremAnd},
+\href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0}{pinned source revision c39a751}. The proof archive documents the compatibility patch.
+\bibitem{atg} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{\emph{Arithmetic tensor geometry}}, 11 December 2026, unrefereed preprint, subsection on correlation and simultaneous tests; pinned source revision \texttt{25d68c0}.
+\bibitem{adelic} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, 14 December 2026, unrefereed preprint, introduction; pinned source revision \texttt{25d68c0}.
+\bibitem{ac} R. Ahlswede and N. Cai, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/125.pdf}{\emph{General edge-isoperimetric inequalities, Part I. Information-theoretical methods}}, European Journal of Combinatorics 18 (1997), 355--372.
+\bibitem{ast} E. Altinisik, B. E. Sagan and N. Tuglu, \emph{GCD matrices, posets, and nonintersecting paths}, Linear and Multilinear Algebra 53(2) (2005), 75--84, \arx{math/0406155}.
+\bibitem{bs} A. Bondarenko and K. Seip, \emph{GCD sums and complete sets of square-free numbers}, \arx{1402.0249}.
+\bibitem{kr} N. Kuzmanovski and J. Radcliffe, \emph{Reflect-Push Methods Part I: Two Dimensional Techniques}, \arx{2307.05315}, Lemma 3.11 and Theorem 3.12.
+\bibitem{ds} S. Diskin and W. Samotij, \emph{Isoperimetry in product graphs}, \arx{2407.02058}.
+\bibitem{efky} D. Ellis, E. Friedgut, G. Kindler and A. Yehudayoff, \emph{Geometric stability via information theory}, Discrete Analysis 2016:10, \arx{1510.00258}.
+\bibitem{glz} K. Guo, D. Li and Q. Zhou, \emph{The first Szeg\H{o} limit theorem on multi-dimensional torus}, Advances in Mathematics 450 (2024), 109744, \arx{2305.07860}.
+\bibitem{hws} P. Haukkanen, J. Wang and J. Sillanp\"a\"a, \href{https://doi.org/10.1016/S0024-3795(96)00192-9}{\emph{On Smith's determinant}}, Linear Algebra and its Applications 258 (1997), 251--269.
+\bibitem{hilb} T. Hilberdink, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83097}{\emph{Determinants of multiplicative Toeplitz matrices}}, Acta Arithmetica 125(3) (2006), 265--284.
+\bibitem{hilb2} T. Hilberdink, \emph{Quasi Kronecker products and a determinant formula}, Linear Algebra and its Applications 536 (2018), 87--102, \href{https://doi.org/10.1016/j.laa.2017.09.011}{doi:10.1016/j.laa.2017.09.011}.
+\bibitem{primecube} A. R. Motavalli, \emph{Binary order minimizes squarefree GCD determinants}, unrefereed preprint, 23 December 2026, \href{https://doi.org/10.5281/zenodo.25547436}{doi:10.5281/zenodo.25547436}.
+\bibitem{hky} W. Hochst\"attler, S. Keip and B. Yazici, \emph{Exploring the Varchenko determinant of partial cubes}, \arx{2505.14800}.
+\bibitem{hkk} W. Hochst\"attler, S. Keip and K. Knauer, \href{https://doi.org/10.1007/s00493-025-00138-2}{\emph{The signed Varchenko determinant for complexes of oriented matroids}}, Combinatorica 45 (2025), article 19.
+\bibitem{lr} V. Lev and M. Rudnev, \href{https://math.haifa.ac.il/seva/Papers/ShellOrder.pdf}{\emph{Minimising the sum of projections of a finite set}}, Discrete and Computational Geometry 60(2) (2018), 493--511.
+\bibitem{li} Z. Li, \href{https://doi.org/10.1016/0024-3795(90)90012-2}{\emph{The determinants of GCD matrices}}, Linear Algebra and its Applications 134 (1990), 137--143.
+\bibitem{plum} M. Plumlee, \emph{Fast prediction of deterministic functions using sparse grid experimental designs}, Journal of the American Statistical Association 109(508) (2014), 1581--1591, \arx{1402.6350}.
+\bibitem{smith} H. J. S. Smith, \href{https://doi.org/10.1112/plms/s1-7.1.208}{\emph{On the value of a certain arithmetical determinant}}, Proceedings of the London Mathematical Society 7 (1875), 208--213.
+\bibitem{yamada} A. Yamada, \href{https://doi.org/10.7153/oam-2024-18-43}{\emph{Oppenheim--Schur's inequality and RKHS}}, Operators and Matrices 18 (2024), 711--733.
+\bibitem{zyc} X. Zhang, Z.-P. Yang and C.-G. Cao, \href{https://dml.cz/dmlcz/107840}{\emph{Matrix inequalities involving the Khatri--Rao product}}, Archivum Mathematicum 38 (2002), 265--272.
+\bibitem{bl} B. Bollob\'as and I. Leader, \href{https://doi.org/10.1007/BF01275667}{\emph{Edge-isoperimetric inequalities in the grid}}, Combinatorica 11 (1991), 299--314.
+\end{thebibliography}
+\endgroup
+\end{document}
