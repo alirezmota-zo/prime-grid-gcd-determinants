@@ -25,11 +25,11 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \title{A sharp asymptotic transition for GCD determinants}
 \author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{23 December 2026\\Unrefereed preprint, proposed version 1.0.0}
+\date{24 December 2026\\\strut}
 \begin{document}
 \maketitle
 \begin{abstract}
-Take any nonempty finite set of positive integers. Reward a small normalized GCD determinant and charge a price for the size of the set. The exact maximum separates over the primes. Every optimizer has independent intervals of prime exponents, including at all ties. The area under the logarithm of the optimal cardinality is the logarithm of a zeta value. We also give a finite reduction at every prescribed cardinality and bound the total prime-exponent width of every minimizer. For four integers the minimizers switch, at a unique exponent, between the divisors of $6$ and the divisors of $8$, up to a common integer multiplier. The main comparison compresses arbitrary samples of a product covariance matrix along a path. This extends the previously solved squarefree problem to unrestricted prime powers. We then determine sharp first-order asymptotics of the minimum normalized GCD determinant at every cardinality, with explicit series constants on both sides of $2\alpha=1$ and Euler's constant at the transition.
+Take any nonempty finite set of positive integers. Reward a small normalized GCD determinant and charge a price for the size of the set. The exact maximum separates over the primes. Every optimizer has independent intervals of prime exponents, including at all ties. The area under the logarithm of the optimal cardinality is the logarithm of a zeta value. We also give a finite reduction at every prescribed cardinality and bound the total prime-exponent width of every minimizer. For four and five integers the minimizers switch at the same unique exponent. We extend the covariance comparison to weighted trees, characterize both equality boundaries, and give quantitative deficits and finite near-optimal box rigidity. The main comparison compresses arbitrary samples of a product covariance matrix along a path. This extends the previously solved squarefree problem to unrestricted prime powers. We then determine sharp first-order asymptotics of the minimum normalized GCD determinant at every cardinality, with explicit series constants on both sides of $2\alpha=1$ and Euler's constant at the transition. At the critical exponent we determine two additional correction orders and all growing terms of the third order, with convergent series constants and an inverse-cubic remainder.
 \end{abstract}
 
 \section{A product of intervals}
@@ -68,7 +68,7 @@ Let $N_\alpha(t)$ be the size of \emph{any} maximizing set at each price. We pro
 \end{equation}
 At prices where there is a tie the cardinality can be chosen either way. The integral has the same value for all choices.
 
-\clearpage
+
 \section{Compression along a prime}
 
 The arithmetic input is the factorization
@@ -120,7 +120,9 @@ Only nonempty layers matter, with the empty determinant set to one. Initial inte
 \lead{Scope of the comparison}
 This proof is included to keep track of equality on arbitrary samples. The comparison of successive determinants is related to Yamada's block inequality \cite[Theorem 5.1]{yamada} and the equality test to the Schur complement comparison in \cite[Theorem 2.1]{zyc}. The nested determinant itself is covered by Hilberdink \cite[Proposition 4.4]{hilb} and the further quasi-Kronecker product determinant evaluation \cite[Theorem 6]{hilb2}. See also \cite{plum} on sparse grids.
 
-\section{Paying for the number of labels}
+\input{TreeSection.tex}
+
+\section{Paying for the number of labels}\label{s:price}
 
 Write $R_p(m)=(1-1/m)w_p-t\log m$ and $u_p=\max_m R_p(m)$. The one-dimensional choice has a particularly simple rule. Set
 \[
@@ -177,6 +179,8 @@ Apply \eqref{eq:gap} on an enlarged support and drop its first two terms. If two
 
 The conclusion concerns lengths. For example, the set $\{1,2,6,12\}$ has two intervals of length two in the $2$-coordinate, but with different starts. At $\alpha=1/2$ its determinant is $1/6$, while that of $\{1,2,3,6\}$ is $1/9$. Alignment is a separate part of the determinant argument.
 
+\input{RigiditySection.tex}
+
 \section{The area identity}
 
 \begin{theorem}\label{t:area}
@@ -217,7 +221,7 @@ The two endpoint limits give \eqref{eq:area}.
 
 The finite support bound also follows from the torus determinant inequality of Guo, Li and Zhou \cite[Theorem 1.6]{glz} applied to a product of Poisson kernels. The unpenalized infimum is therefore not by itself a novelty claim. The extra information in \eqref{eq:price} is the complete optimization at each positive price. No analytic continuation of the Euler product enters the calculation.
 
-\clearpage
+
 \section{An exact finite problem at fixed size}
 
 The price problem identifies fixed-size minimizers whenever a maximizing box has the required size. To treat every size we use a different consequence of compression. Index the primes by $p_0=2,p_1=3,\ldots$.
@@ -252,7 +256,7 @@ To bound $x>1$ in $B$, let $p_j$ be its largest prime factor and let $s$ count i
 \end{proof}
 
 
-\clearpage
+
 \section{Sharp asymptotics at every cardinality}\label{s:asymptotic}
 
 The exact positive-price problem gives more than the optimum on a special
@@ -291,7 +295,7 @@ asymptotic to $e^{-\gamma}/\log\log n$.
 Choose the smaller of the two optimal side lengths if a prime lies at
 a tie. Call the resulting divisor box $B(t)$, write $N(t)=|B(t)|$,
 $V(t)=V_{\beta/2}(t)$, and $Q(t)=L(B(t))/N(t)$.
-The threshold rule in Section 3 gives, with $w_p=-\log(1-p^{-\beta})$,
+The threshold rule in Section~\ref{s:price} gives, with $w_p=-\log(1-p^{-\beta})$,
 \[
  m_p(t)=1+\#\{j\ge1:w_p>t h_j\},\qquad
  V(t)=Q(t)-t\log N(t).
@@ -416,6 +420,8 @@ it involves prime powers of unbounded exponent, rather than a restriction
 to squarefree integers. The critical constant uses Mertens' theorem, not
 a formal assumption about the error term in the prime number theorem.
 
+\input{CriticalExpansion.tex}
+
 \section{All fixed-size minimizers}
 
 The finite compression theorem gives a small witness for the minimum, but
@@ -497,7 +503,7 @@ a claim that every optimum is itself divisor-closed. The finite
 search for minimum values in Theorem \ref{t:fixed} is usually
 smaller, while Theorem \ref{t:ties} controls every equality case.
 
-\clearpage
+
 \section{Four integers}
 
 \begin{theorem}\label{t:four}
@@ -531,7 +537,9 @@ Now $w_2\ge2w_3$ exactly when $(3/2)^{2\alpha}+(1/3)^{2\alpha}\ge2$. The left si
 
 For example, at $\alpha=1/2$ the competing values are $1/8$ and $1/9$. At $\alpha=1$ they are $27/64$ and $4/9$. This also shows why the exponent must enter the unrestricted problem.
 
-\clearpage
+
+\input{FiveSection.tex}
+
 \section{Shared labels and related work}
 
 \begin{proposition}\label{p:labels}
@@ -550,7 +558,7 @@ For $d\mid M$ take $E_d=\{i:0\le i<M,\ M\mid id\}$. It consists of the $d$ multi
 The shared-label truncation calculation in \cite{atg} gives squared cosine $r/q$ for $r$ retained labels out of $q$. The present construction permits arbitrary intersections of cyclic subgroups. Combining local contributions was suggested by \cite{adelic}. Here the rank parameter $k=1$ selects the four-label rectangular optimum, while integers $k\ge2$ select the line optimum, because $1/2<a_*<1$. The elementary shared-label model illustrates the determinant theorem; it does not establish an arithmetic tensor geometry comparison theorem or a tensor-network conversion bound. At $k=0$ all the diagonal matrices coincide. The optimization assumes $\alpha>0$ throughout.
 
 \lead{Earlier evaluations}
-The factor-closed formula in Theorem \ref{t:fixed} belongs to the line of work of Smith, Li, Haukkanen--Wang--Sillanp\"a\"a and others \cite{smith,li,hws,ast}. Their evaluations and the poset framework explain what happens after compression. A lower bound obtained by selecting the original labels in a divisor expansion depends on the actual labels. A common new prime multiplier changes that bound but preserves $K_\alpha$. The question in \eqref{eq:fixed} allows all label sets of a given size. The earlier squarefree result \cite{primecube} uses the identical normalized kernel but only squarefree sets. Its Theorem 1.1 proves the binary minimum at every cardinality; its limiting theorem already establishes the transition, with the squared $n$th root of the squarefree minimum converging to $\zeta(2\alpha)^{-1}$ above the threshold and zero at or below it. The further question at the end of its dyadic-distance section explicitly leaves arbitrary prime powers open. Repeated prime powers are permitted here, and the preferred finite shape depends on the exponent. The present paper extends the compression method and obtains the price law, area identity, all-minimizer exponent bound and the sharp all-cardinality asymptotics of Theorem~\ref{t:sharp}, not a second statement of the squarefree theorem. For the related optimization of GCD \emph{sums}, see \cite{bs}.
+The factor-closed formula in Theorem \ref{t:fixed} belongs to the line of work of Smith, Li, Haukkanen--Wang--Sillanp\"a\"a and others \cite{smith,li,hws,ast}. Their evaluations and the poset framework explain what happens after compression. A lower bound obtained by selecting the original labels in a divisor expansion depends on the actual labels. A common new prime multiplier changes that bound but preserves $K_\alpha$. The question in \eqref{eq:fixed} allows all label sets of a given size. The earlier squarefree result \cite{primecube} uses the identical normalized kernel but only squarefree sets. Its Theorem 1.1 proves the binary minimum at every cardinality; its limiting theorem already establishes the transition, with the squared $n$th root of the squarefree minimum converging to $\zeta(2\alpha)^{-1}$ above the threshold and zero at or below it. The further question at the end of its dyadic-distance section explicitly leaves arbitrary prime powers open. Repeated prime powers are permitted here, and the preferred finite shape depends on the exponent. The present paper extends the compression method and obtains the price law, area identity, all-minimizer exponent bound and the sharp all-cardinality asymptotics of Theorem~\ref{t:sharp}, not a second statement of the squarefree theorem. For the related optimization of GCD \emph{sums}, see \cite{bs,abs2015}.
 
 \lead{Products and entropy}
 On divisor-closed sets $L$ is a weighted count of internal edges in the prime exponent grid. Product isoperimetry and entropy have an extensive literature \cite{ac,ds,lr,bl}. Rank-increasing, rank-constant weighted downsets in products of two finite chains are treated by Kuzmanovski and Radcliffe \cite{kr}; our weights depend on the individual prime coordinates. Once such an edge interpretation is available, the one-coordinate price bound is a direct application of conditional entropy. Arbitrary samples require additional control. For instance $\{1,6\}$ has no grid edges but has determinant $5/6$ at $\alpha=1/2$. The product kernel is also a symmetric separating-set kernel of the type in Varchenko determinant theory \cite{hkk,hky}. Samples need have no paths between their vertices.
@@ -563,26 +571,126 @@ truncations or F\o lner sets is not an extremal rate over all
 sets of cardinality $n$. The new assertion in Theorem~\ref{t:sharp}
 is the exact coefficient and scale of the all-cardinality optimum,
 including the critical additive constant, not the classical prime
-number theorem or Mertens' theorem. This comparison does not settle
-historical priority.
+number theorem or Mertens' theorem. To our knowledge, this sharp
+all-cardinality result has not previously been established.
 
 \lead{Scope}
 Formula \eqref{eq:fixed} finds a minimizer at each size and Theorem \ref{t:ties} gives an exhaustive finite test for all ties. A closed-form description of the minimizing shapes for general $n$ remains open. The cutoff $U_n$ is sharp for the compressed candidate family and need not be reached by a minimizer.
 
 \section{Verification}
-The three asymptotic limits of Theorem~\ref{t:sharp} are \texttt{PrimeGrid.supercritical\_all\_sizes}, \texttt{PrimeGrid.subcritical\_all\_sizes}, and \texttt{PrimeGrid.critical\_all\_sizes}. Their proofs use the pinned Lean library PrimeNumberTheoremAnd \cite{pntlean} for the prime number theorem and Mertens' third theorem, with no additional unproved hypotheses. A fresh combined audit compiled all 68 source roots (62 local and six external), checked 316 statements and axiom lists, replayed all 68 roots in the native checker, and replayed 77,234 declarations in an initially empty Lean kernel environment with zero skips. It also checked exact ownership of 858 local declarations. The direct determinant $n$th-root corollary is checked by \texttt{critical\_det\_all\_sizes}.
+The three asymptotic limits of Theorem~\ref{t:sharp} are \texttt{PrimeGrid.supercritical\_\allowbreak{}all\_\allowbreak{}sizes}, \texttt{PrimeGrid.subcritical\_\allowbreak{}all\_\allowbreak{}sizes}, and \texttt{PrimeGrid.critical\_\allowbreak{}all\_\allowbreak{}sizes}. Their proofs use the pinned Lean library PrimeNumberTheoremAnd \cite{pntlean} for the prime number theorem and Mertens' third theorem, with no additional unproved hypotheses. A fresh combined audit compiled all 68 source roots (62 local and six external), checked 316 statements and axiom lists, replayed all 68 roots in the native checker, and replayed 77,234 declarations in an initially empty Lean kernel environment with zero skips. It also checked exact ownership of 858 local declarations. The direct determinant $n$th-root corollary is checked by \texttt{critical\_\allowbreak{}det\_\allowbreak{}all\_\allowbreak{}sizes}.
 
-{\raggedright The accompanying Lean development uses mathlib and starts from the matrix entries in Section 1. The main statements are \texttt{global\_max\_explicit}, \texttt{global\_box\_iff}, \texttt{deficit\_stability}, \texttt{improper\_area\_zeta}, \texttt{improper\_area\_diverges}, \texttt{fixed\_size}, \texttt{gridCut\_sharp}, \texttt{small\_det\_classification}, \texttt{four\_threshold} and \texttt{labelModel\_exists}. The all-minimizer extension is checked by \texttt{compress\_longest\_fiber}, \texttt{optimal\_prime\_projection}, \texttt{optimal\_no\_missing\_smaller}, \texttt{optimal\_threshold\_rank}, \texttt{optimal\_exponent\_mass}, \texttt{optimal\_lcm\_omega}, \texttt{primitive\_representative} and \texttt{all\_fixed\_minimizers}. The primitive condition is that no prime divides every member. Box membership uses successive lifts through integer intervals. The Lean identifier \texttt{exponentWidth} is the maximal prime exponent, not the difference of maximum and minimum in general; on primitive sets the minimum vanishes. The sharper search bound uses \texttt{optimal\_exponent\_index} and \texttt{optimal\_primitive\_sharper\_dvd}.\par}
-The full Lean source and a claim-to-declaration map accompany the manuscript. Statement and axiom excerpts alone cannot check the fidelity of custom definitions; the source and the printed definitions in the proof archive are essential. We report actual native and empty-kernel replay results in the accompanying verification report, with the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The import pins record the exact local environment. The six required PrimeNumberTheoremAnd modules are rebuilt from pinned source with an explicitly documented compatibility patch; the installed Mathlib objects are reused. The prime number theorem transfer is adapted from the OpenAI math source with attribution.
+{\raggedright The accompanying Lean development uses mathlib and starts from the matrix entries in Section 1. The main statements are \texttt{global\_\allowbreak{}max\_\allowbreak{}explicit}, \texttt{global\_\allowbreak{}box\_\allowbreak{}iff}, \texttt{deficit\_\allowbreak{}stability}, \texttt{improper\_\allowbreak{}area\_\allowbreak{}zeta}, \texttt{improper\_\allowbreak{}area\_\allowbreak{}diverges}, \texttt{fixed\_\allowbreak{}size}, \texttt{gridCut\_\allowbreak{}sharp}, \texttt{small\_\allowbreak{}det\_\allowbreak{}classification}, \texttt{four\_\allowbreak{}threshold} and \texttt{labelModel\_\allowbreak{}exists}. The all-minimizer extension is checked by \texttt{compress\_\allowbreak{}longest\_\allowbreak{}fiber}, \texttt{optimal\_\allowbreak{}prime\_\allowbreak{}projection}, \texttt{optimal\_\allowbreak{}no\_\allowbreak{}missing\_\allowbreak{}smaller}, \texttt{optimal\_\allowbreak{}threshold\_\allowbreak{}rank}, \texttt{optimal\_\allowbreak{}exponent\_\allowbreak{}mass}, \texttt{optimal\_\allowbreak{}lcm\_\allowbreak{}omega}, \texttt{primitive\_\allowbreak{}representative} and \texttt{all\_\allowbreak{}fixed\_\allowbreak{}minimizers}. The primitive condition is that no prime divides every member. Box membership uses successive lifts through integer intervals. The Lean identifier \texttt{exponentWidth} is the maximal prime exponent, not the difference of maximum and minimum in general; on primitive sets the minimum vanishes. The sharper search bound uses \texttt{optimal\_\allowbreak{}exponent\_\allowbreak{}index} and \texttt{optimal\_\allowbreak{}primitive\_\allowbreak{}sharper\_\allowbreak{}dvd}.\par}
+The preceding verification counts concern the previously released core.
+The finite two-sided tree determinant comparison is now machine-checked
+both in the parent-before-child indexed path covariance representation
+and for an actual abstract finite tree with connected induced fibers.
+The abstract reindexing, path covariance, connected fiber and edge-product
+bridges lead to
+\texttt{PrimeGrid.abstract\_\allowbreak{}tree\_\allowbreak{}sandwich} and
+\texttt{abstract\_\allowbreak{}tree\_\allowbreak{}equality}.
+These check both precision equality criteria, not merely the generic
+matrix inequalities. The positive definiteness of the sampled matrices
+and rooted innovation whitening are checked by
+\texttt{innovation\_\allowbreak{}whitens},
+\texttt{tree\_\allowbreak{}covariance\_\allowbreak{}det}, and
+\texttt{rooted\_\allowbreak{}precision\_\allowbreak{}diag}.
+
+The quantitative upper gap is checked on the actual original ragged
+sample by \texttt{actual\_\allowbreak{}global\_\allowbreak{}cut\_\allowbreak{}ratio}.
+The simultaneous upper-factor product is checked by
+\texttt{tree\_\allowbreak{}upper\_\allowbreak{}pair\_\allowbreak{}edges};
+the finite choice of the most advantageous admitted pair at a step is
+a written finite minimization. The classical maximum-determinant
+completion and Gaussian KL interpretation are written arguments, not
+part of the machine-checked scope. The simultaneous lower spectral and
+scale-invariant gains are checked on the actual sample by
+\texttt{actual\_\allowbreak{}tree\_\allowbreak{}lower\_\allowbreak{}chain},
+including exact local insertion and omission coefficient transfer.
+The full omitted-block statement is checked by
+\texttt{actual\_\allowbreak{}fiber\_\allowbreak{}full\_\allowbreak{}omission}.
+For finite near-optimal box rigidity, the strict nontrivial-side
+weight threshold, outside-fiber AR conditional variance bound and
+determinant growth from that variance are checked separately by
+\texttt{near\_\allowbreak{}optimal\_\allowbreak{}side\_\allowbreak{}weight},
+\texttt{outside\_\allowbreak{}ar\_\allowbreak{}variance} and
+\texttt{rigidity\_\allowbreak{}determinant\_\allowbreak{}gain}. The actual two-fiber block
+determinant comparison, propagation of the gain from a seeded initial
+subset through all equal-length fibers, and scalar threshold conversion
+are checked by \texttt{rigidity\_\allowbreak{}two\_\allowbreak{}fiber},
+\texttt{rigidity\_\allowbreak{}propagate} and \texttt{rigidity\_\allowbreak{}misalignment\_\allowbreak{}constant}.
+The sample covariance reindexing, global misalignment gain and exact
+flat-fiber deficit decomposition, including normalized base and side
+control, are checked by \texttt{rigidity\_\allowbreak{}pair\_\allowbreak{}seed},
+\texttt{rigidity\_\allowbreak{}global\_\allowbreak{}misaligned}, \texttt{flat\_\allowbreak{}deficit\_\allowbreak{}identity}
+and \texttt{flat\_\allowbreak{}normalized\_\allowbreak{}bounds}.
+The exact logarithmic gaps and actual prime-neighbor specialization,
+connectedness of recursively defined near-optimal boxes, full finite
+prime-coordinate induction and unrestricted cutoff extension
+are verified by \texttt{flat\_\allowbreak{}gain\_\allowbreak{}log},
+\texttt{adjacent\_\allowbreak{}prime\_\allowbreak{}alignment\_\allowbreak{}loggap},
+\texttt{nearbox\_\allowbreak{}connected}, \texttt{finite\_\allowbreak{}near\_\allowbreak{}box} and
+\texttt{global\_\allowbreak{}near\_\allowbreak{}box}. This last statement uses exactly the stated
+threshold (with each of the two logarithmic bounds separately),
+and the predicate \texttt{NearBox} records consecutive nonempty
+prime intervals, individual side deficit bounds, and strict active-side
+weight bounds. The complete unrestricted five-label determinant
+classification is established by \texttt{PrimeGrid.five\_\allowbreak{}det\_\allowbreak{}classification},
+including both directions of equality for all four two-prime shapes
+and the prime-power line (and both families at the transition).
+\texttt{five\_\allowbreak{}det\_\allowbreak{}minimum} establishes the attained closed-form
+minimum. The 152 additional local source roots passed strict dependency compilation
+and native kernel replay. The 68-root baseline empty-kernel audit and
+152-root local extension replay are separate runs, not a single
+220-root empty-kernel replay. The multi-entry Gram and smaller-basis
+claim is checked directly on the actual sample in
+\texttt{actual\_\allowbreak{}smaller\_\allowbreak{}basis\_\allowbreak{}multi\_\allowbreak{}gain},
+and inverse principal diagonal monotonicity is checked by
+\texttt{inverse\_\allowbreak{}principal\_\allowbreak{}diag\_\allowbreak{}mono}.
+The exact omitted-block ratio uses
+\texttt{full\_\allowbreak{}omission\_\allowbreak{}gain} and its actual-sample specialization.
+
+The quantitative prime-count input is derived from the pinned
+\texttt{MediumPNT} theorem (18 additional dependency roots and a restored upstream declaration in the baseline smooth-existence module), using
+\texttt{quantitative\_\allowbreak{}theta\_\allowbreak{}log\_\allowbreak{}power} and
+\texttt{quantitative\_\allowbreak{}strict\_\allowbreak{}prime\_\allowbreak{}count\_\allowbreak{}two\_\allowbreak{}terms}.
+The independently rebuilt five-module Abel-summation transfer gives
+\texttt{E3\_\allowbreak{}inverse\_\allowbreak{}log\_\allowbreak{}four}, stronger than the Mertens error required.
+The checked quantitative threshold-series equations are
+\texttt{critical\_\allowbreak{}Q\_\allowbreak{}actual\_\allowbreak{}asymptotic} and
+\texttt{critical\_\allowbreak{}N\_\allowbreak{}actual\_\allowbreak{}asymptotic}.
+The calibrated single-price gap, finite refined cubic score expansion and
+same-price variational/packing transfer are formally connected to the
+actual all-integer score in
+\texttt{PrimeGrid.critical\_\allowbreak{}refined\_\allowbreak{}fixed\_\allowbreak{}cardinality\_\allowbreak{}bigO}.
+Its statement is precisely Theorem~\ref{t:critical-expansion},
+including all growing inverse-cubic terms and the inverse-cubic
+remainder over all sufficiently large natural cardinalities. No
+quantitative prime estimate is a new admitted hypothesis. The analytic
+dependencies and compatibility patches are recorded separately; they
+are not additional local theorem roots. The exact tree tests are
+computational evidence only.
+The full Lean source and a claim-to-declaration map accompany the manuscript. Statement and axiom excerpts alone cannot check the fidelity of custom definitions; the source and the printed definitions in the proof archive are essential. We report actual native and empty-kernel replay results in the accompanying verification report, with the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The import pins record the exact local environment. The baseline six PrimeNumberTheoremAnd modules and the additional MediumPNT dependency closure are rebuilt from pinned source with explicitly documented compatibility changes; the installed Mathlib objects are reused. The prime number theorem transfer is adapted from the OpenAI math source with attribution.
 
 As an independent arithmetic check we computed $\det[\gcd(a,b)^k]/(\prod a)^k$ by fraction-free elimination for every set of one through four labels in $\{1,\ldots,32\}$ and $k=1,2,3,4$. All 165\,792 values and equality tests agreed with Theorem \ref{t:four}. Further tests on a $3\times3\times2$ grid and on divisor-closed candidates are supplied with the source. A separate rational elimination implementation also verified 284,211 coordinate compression comparisons, including 41,483 equality cases, and checked 140 matches with the unrestricted minima on a finite grid against the new equality constraints. These finite tests are separate from the proofs.
 
 \lead{Acknowledgment}
-Ali Reza Motavalli initiated and scoped the research programme and reports reviewing selected references for methodological understanding and comparison during the programme. OpenAI Codex developed the initial derivations, literature research, computations, formal proofs and drafting; a separate OpenAI assistant rebuilt the proofs, developed the all-minimizer extension and the sharp all-cardinality asymptotic proofs, formalized and checked them against the underlying statements. Google Gemini Neon High AI provided separate adversarial reviews, suggested the sharper search bound and contributed to developing and independently checking the asymptotic argument and its literature context. Its assessment is not Lean verification or human peer review. There has been no independent human peer review. The accompanying priority report records searches and their limitations; a negative search cannot establish historical priority.
+Ali Reza Motavalli initiated and scoped the research programme and reports reviewing selected references for methodological understanding and comparison during the programme. OpenAI Codex developed the initial derivations, literature research, computations, formal proofs and drafting; a separate OpenAI assistant rebuilt the proofs, developed the all-minimizer extension and the sharp all-cardinality asymptotic proofs, formalized and checked them against the underlying statements. Google Gemini Neon High AI provided separate adversarial reviews, suggested the sharper search bound and contributed to developing and independently checking the asymptotic argument and its literature context. Its assessment is not Lean verification or human peer review. The accompanying literature report records the searches and their limitations.
 
 \begingroup
 \small
 \begin{thebibliography}{99}
+\bibitem{lauritzen} S. L. Lauritzen, \emph{Graphical Models}, Oxford University Press (1996), Chapters 3 and 5. \href{https://doi.org/10.1093/oso/9780198522195.001.0001}{Publisher}.
+\bibitem{dempster} A. P. Dempster, Covariance selection, \emph{Biometrics} 28 (1972), 157--175. \href{https://doi.org/10.2307/2528966}{doi:10.2307/2528966}.
+\bibitem{johnsonbarrett} C. R. Johnson and W. W. Barrett, \emph{Spanning-tree extensions of the Hadamard--Fischer inequalities}, Linear Algebra and its Applications 66 (1985), 177--193, \href{https://doi.org/10.1016/0024-3795(85)90131-4}{doi:10.1016/0024-3795(85)90131-4}.
+\bibitem{barrettjohnsonlundquist} W. W. Barrett, C. R. Johnson and M. Lundquist, \emph{Determinantal formulae for matrix completions associated with chordal graphs}, Linear Algebra and its Applications 121 (1989), 265--289, \href{https://doi.org/10.1016/0024-3795(89)90706-4}{doi:10.1016/0024-3795(89)90706-4}.
+\bibitem{abs2015} C. Aistleitner, I. Berkes and K. Seip, \emph{GCD sums from Poisson integrals and systems of dilated functions}, Journal of the European Mathematical Society 17(6) (2015), 1517--1546, \href{https://doi.org/10.4171/JEMS/537}{doi:10.4171/JEMS/537}.
+\bibitem{mitov} V. Mitov, K. Bartoszek, G. Asimomitis and T. Stadler, \emph{Fast likelihood calculation for multivariate Gaussian phylogenetic models with shifts}, Theoretical Population Biology 131 (2020), 66--78, \href{https://doi.org/10.1016/j.tpb.2019.11.005}{doi:10.1016/j.tpb.2019.11.005}.
+\bibitem{grone} R. Grone, C. R. Johnson, E. M. S\'a and H. Wolkowicz, Positive definite completions of partial Hermitian matrices, \emph{Linear Algebra and its Applications} 58 (1984), 109--124. \href{https://doi.org/10.1016/0024-3795(84)90207-6}{doi:10.1016/0024-3795(84)90207-6}.
+\bibitem{vandenberghe} L. Vandenberghe and M. S. Andersen, Chordal graphs and semidefinite optimization, \emph{Foundations and Trends in Optimization} 1 (2015), 241--433, Section 10.2. \href{https://doi.org/10.1561/2400000006}{doi:10.1561/2400000006}.
+\bibitem{luttinen} J. Luttinen and A. Ilin, Efficient Gaussian process inference for short-scale spatio-temporal modeling, \emph{Proceedings of Machine Learning Research} 22 (2012), 741--750. \href{https://proceedings.mlr.press/v22/luttinen12.html}{PMLR paper}.
+\bibitem{williams} C. K. I. Williams, K. M. A. Chai and E. V. Bonilla, A note on noise-free Gaussian process prediction with separable covariance functions and grid designs (2007). \href{https://homepages.inf.ed.ac.uk/ckiw/postscript/KroneckerDec07.pdf}{Technical report}.
+\bibitem{dusart} P. Dusart, Explicit estimates of some functions over primes, \emph{Ramanujan Journal} 45 (2018), 227--251. \href{https://doi.org/10.1007/s11139-016-9839-4}{doi:10.1007/s11139-016-9839-4}.
 \setlength{\itemsep}{0pt}\raggedright
 \bibitem{pntlean} PrimeNumberTheoremAnd contributors, \emph{PrimeNumberTheoremAnd},
 \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0}{pinned source revision c39a751}. The proof archive documents the compatibility patch.
@@ -590,15 +698,15 @@ Ali Reza Motavalli initiated and scoped the research programme and reports revie
 \bibitem{adelic} OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex}{\emph{Simultaneous adelic comparison and arithmetic tensor geometry}}, 14 December 2026, unrefereed preprint, introduction; pinned source revision \texttt{25d68c0}.
 \bibitem{ac} R. Ahlswede and N. Cai, \href{https://www.math.uni-bielefeld.de/ahlswede/homepage/public/125.pdf}{\emph{General edge-isoperimetric inequalities, Part I. Information-theoretical methods}}, European Journal of Combinatorics 18 (1997), 355--372.
 \bibitem{ast} E. Altinisik, B. E. Sagan and N. Tuglu, \emph{GCD matrices, posets, and nonintersecting paths}, Linear and Multilinear Algebra 53(2) (2005), 75--84, \arx{math/0406155}.
-\bibitem{bs} A. Bondarenko and K. Seip, \emph{GCD sums and complete sets of square-free numbers}, \arx{1402.0249}.
-\bibitem{kr} N. Kuzmanovski and J. Radcliffe, \emph{Reflect-Push Methods Part I: Two Dimensional Techniques}, \arx{2307.05315}, Lemma 3.11 and Theorem 3.12.
+\bibitem{bs} A. Bondarenko and K. Seip, \emph{GCD sums and complete sets of square-free numbers}, Bulletin of the London Mathematical Society 47(1) (2015), 29--41, \arx{1402.0249}.
+\bibitem{kr} N. Kuzmanovski and J. Radcliffe, \emph{Reflect-Push Methods Part I: Two Dimensional Techniques}, Electronic Journal of Combinatorics 31(1) (2024), P1.55, \arx{2307.05315}, Lemma 3.11 and Theorem 3.12.
 \bibitem{ds} S. Diskin and W. Samotij, \emph{Isoperimetry in product graphs}, \arx{2407.02058}.
 \bibitem{efky} D. Ellis, E. Friedgut, G. Kindler and A. Yehudayoff, \emph{Geometric stability via information theory}, Discrete Analysis 2016:10, \arx{1510.00258}.
 \bibitem{glz} K. Guo, D. Li and Q. Zhou, \emph{The first Szeg\H{o} limit theorem on multi-dimensional torus}, Advances in Mathematics 450 (2024), 109744, \arx{2305.07860}.
 \bibitem{hws} P. Haukkanen, J. Wang and J. Sillanp\"a\"a, \href{https://doi.org/10.1016/S0024-3795(96)00192-9}{\emph{On Smith's determinant}}, Linear Algebra and its Applications 258 (1997), 251--269.
 \bibitem{hilb} T. Hilberdink, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83097}{\emph{Determinants of multiplicative Toeplitz matrices}}, Acta Arithmetica 125(3) (2006), 265--284.
 \bibitem{hilb2} T. Hilberdink, \emph{Quasi Kronecker products and a determinant formula}, Linear Algebra and its Applications 536 (2018), 87--102, \href{https://doi.org/10.1016/j.laa.2017.09.011}{doi:10.1016/j.laa.2017.09.011}.
-\bibitem{primecube} A. R. Motavalli, \emph{Binary order minimizes squarefree GCD determinants}, unrefereed preprint, 23 December 2026, \href{https://doi.org/10.5281/zenodo.25547436}{doi:10.5281/zenodo.25547436}.
+\bibitem{primecube} A. R. Motavalli, \emph{Binary order minimizes squarefree GCD determinants}, unrefereed preprint, 23 December 2026, \href{https://github.com/alirezmota-zo/squarefree-gcd-determinants/releases/tag/v1.0.0}{GitHub v1.0.0, commit 364a830}.
 \bibitem{hky} W. Hochst\"attler, S. Keip and B. Yazici, \emph{Exploring the Varchenko determinant of partial cubes}, \arx{2505.14800}.
 \bibitem{hkk} W. Hochst\"attler, S. Keip and K. Knauer, \href{https://doi.org/10.1007/s00493-025-00138-2}{\emph{The signed Varchenko determinant for complexes of oriented matroids}}, Combinatorica 45 (2025), article 19.
 \bibitem{lr} V. Lev and M. Rudnev, \href{https://math.haifa.ac.il/seva/Papers/ShellOrder.pdf}{\emph{Minimising the sum of projections of a finite set}}, Discrete and Computational Geometry 60(2) (2018), 493--511.
