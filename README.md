@@ -1,6 +1,6 @@
 # A sharp asymptotic transition for GCD determinants
 
-**Ali Reza Motavalli** — Independent researcher. Unrefereed preprint, version 2.0.0, 24 December 2026.
+**Ali Reza Motavalli** — Independent researcher. Unrefereed preprint, 24 December 2026.
 
 This revision gives the sharp critical all-cardinality expansion through every growing term of inverse-cubic order, with error O(ell^-3), and quantitative two-sided determinant comparisons on weighted trees. It clarifies the classical root-independent maximum-determinant completion interpretation and retains the exact finite and first-order asymptotic results. It does not determine the bounded inverse-cubic constant or a general closed-form classification of finite optimal shapes.
 
@@ -8,6 +8,6 @@ The exact reproducible source archive is `PrimeGrid-source-and-checks.zip` (all 
 
 The manuscript identifies relevant prior literature and discloses the contributions of OpenAI Codex/assistants and Google Gemini. It is not human peer review or a certification of historical priority.
 
-Suggested citation: Motavalli, Ali Reza. *A sharp asymptotic transition for GCD determinants*. Unrefereed preprint, v2.0.0, 2026. https://github.com/alirezmota-zo/prime-grid-gcd-determinants
+Suggested citation: Motavalli, Ali Reza. *A sharp asymptotic transition for GCD determinants*. Unrefereed preprint, 24 December 2026. https://github.com/alirezmota-zo/prime-grid-gcd-determinants
 
 Original author-controlled material: CC BY 4.0. Third-party Apache-2.0 material retains original licenses and attribution; see LICENSE.md.
