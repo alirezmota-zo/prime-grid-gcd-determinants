@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the dated manuscript used."
+title: "A sharp asymptotic transition for GCD determinants"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+url: "https://github.com/alirezmota-zo/prime-grid-gcd-determinants"

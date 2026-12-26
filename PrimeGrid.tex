@@ -24,8 +24,8 @@
 \newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \title{A sharp asymptotic transition for GCD determinants}
-\author{Ali Reza Motavalli\thanks{Independent researcher.}}
-\date{24 December 2026\\\strut}
+\author{Ali Reza Motavalli\\[3pt]{\small Independent researcher}}
+\date{\small\textit{For Zohre}\\[4pt]{\footnotesize Revised 26 December 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -219,7 +219,7 @@ Consequently $g$ is nonincreasing. On any compact interval $[a,b]$ of positive p
 The two endpoint limits give \eqref{eq:area}.
 \end{proof}
 
-The finite support bound also follows from the torus determinant inequality of Guo, Li and Zhou \cite[Theorem 1.6]{glz} applied to a product of Poisson kernels. The unpenalized infimum is therefore not by itself a novelty claim. The extra information in \eqref{eq:price} is the complete optimization at each positive price. No analytic continuation of the Euler product enters the calculation.
+The finite support bound also follows from the torus determinant inequality of Guo, Li and Zhou \cite[Theorem 1.6]{glz} applied to a product of Poisson kernels. The formula in \eqref{eq:price} gives the complete optimization at each positive price. No analytic continuation of the Euler product enters the calculation.
 
 
 \section{An exact finite problem at fixed size}
@@ -560,6 +560,8 @@ The shared-label truncation calculation in \cite{atg} gives squared cosine $r/q$
 \lead{Earlier evaluations}
 The factor-closed formula in Theorem \ref{t:fixed} belongs to the line of work of Smith, Li, Haukkanen--Wang--Sillanp\"a\"a and others \cite{smith,li,hws,ast}. Their evaluations and the poset framework explain what happens after compression. A lower bound obtained by selecting the original labels in a divisor expansion depends on the actual labels. A common new prime multiplier changes that bound but preserves $K_\alpha$. The question in \eqref{eq:fixed} allows all label sets of a given size. The earlier squarefree result \cite{primecube} uses the identical normalized kernel but only squarefree sets. Its Theorem 1.1 proves the binary minimum at every cardinality; its limiting theorem already establishes the transition, with the squared $n$th root of the squarefree minimum converging to $\zeta(2\alpha)^{-1}$ above the threshold and zero at or below it. The further question at the end of its dyadic-distance section explicitly leaves arbitrary prime powers open. Repeated prime powers are permitted here, and the preferred finite shape depends on the exponent. The present paper extends the compression method and obtains the price law, area identity, all-minimizer exponent bound and the sharp all-cardinality asymptotics of Theorem~\ref{t:sharp}, not a second statement of the squarefree theorem. For the related optimization of GCD \emph{sums}, see \cite{bs,abs2015}.
 
+The expanded companion \cite[Sections~5--6]{expandedcube} contains the same fiber comparison and regression-support equality test as Lemma~2.1 and a second derivation of the leading transition. It gives an all-size prime-chain criterion. The weighted-tree bounds and the higher-order critical expansion are treated here. In the companion notation $s=\beta$, $b_j=1/h_j$, $C_s=A_\beta$ and $K_1=\mu_1$.
+
 \lead{Products and entropy}
 On divisor-closed sets $L$ is a weighted count of internal edges in the prime exponent grid. Product isoperimetry and entropy have an extensive literature \cite{ac,ds,lr,bl}. Rank-increasing, rank-constant weighted downsets in products of two finite chains are treated by Kuzmanovski and Radcliffe \cite{kr}; our weights depend on the individual prime coordinates. Once such an edge interpretation is available, the one-coordinate price bound is a direct application of conditional entropy. Arbitrary samples require additional control. For instance $\{1,6\}$ has no grid edges but has determinant $5/6$ at $\alpha=1/2$. The product kernel is also a symmetric separating-set kernel of the type in Varchenko determinant theory \cite{hkk,hky}. Samples need have no paths between their vertices.
 
@@ -568,11 +570,11 @@ The multiplicative Toeplitz determinants of Hilberdink \cite{hilb,hilb2}
 and the first Szeg\H{o} limit theorem of Guo, Li and Zhou \cite{glz}
 provide the limiting geometric-mean context. In particular, Guo--Li--Zhou's Theorems 1.6 and 1.7 imply the unpenalized supercritical infimum by finite products of Poisson kernels and growing rectangular samples; the mean logarithm of a Poisson kernel with parameter $p^{-\alpha}$ is $\log(1-p^{-2\alpha})$. Their Theorem 1.12 concerns a prescribed initial integer segment. A limit along prescribed
 truncations or F\o lner sets is not an extremal rate over all
-sets of cardinality $n$. The new assertion in Theorem~\ref{t:sharp}
-is the exact coefficient and scale of the all-cardinality optimum,
-including the critical additive constant, not the classical prime
-number theorem or Mertens' theorem. To our knowledge, this sharp
-all-cardinality result has not previously been established.
+sets of cardinality $n$. Theorem~\ref{t:sharp} gives the coefficient and scale of the all-cardinality optimum, including the critical additive constant.
+
+
+
+
 
 \lead{Scope}
 Formula \eqref{eq:fixed} finds a minimizer at each size and Theorem \ref{t:ties} gives an exhaustive finite test for all ties. A closed-form description of the minimizing shapes for general $n$ remains open. The cutoff $U_n$ is sharp for the compressed candidate family and need not be reached by a minimizer.
@@ -675,7 +677,9 @@ The full Lean source and a claim-to-declaration map accompany the manuscript. St
 As an independent arithmetic check we computed $\det[\gcd(a,b)^k]/(\prod a)^k$ by fraction-free elimination for every set of one through four labels in $\{1,\ldots,32\}$ and $k=1,2,3,4$. All 165\,792 values and equality tests agreed with Theorem \ref{t:four}. Further tests on a $3\times3\times2$ grid and on divisor-closed candidates are supplied with the source. A separate rational elimination implementation also verified 284,211 coordinate compression comparisons, including 41,483 equality cases, and checked 140 matches with the unrestricted minima on a finite grid against the new equality constraints. These finite tests are separate from the proofs.
 
 \lead{Acknowledgment}
-Ali Reza Motavalli initiated and scoped the research programme and reports reviewing selected references for methodological understanding and comparison during the programme. OpenAI Codex developed the initial derivations, literature research, computations, formal proofs and drafting; a separate OpenAI assistant rebuilt the proofs, developed the all-minimizer extension and the sharp all-cardinality asymptotic proofs, formalized and checked them against the underlying statements. Google Gemini Neon High AI provided separate adversarial reviews, suggested the sharper search bound and contributed to developing and independently checking the asymptotic argument and its literature context. Its assessment is not Lean verification or human peer review. The accompanying literature report records the searches and their limitations.
+The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author initiated and scoped the research programme and reports reviewing selected references for methodological understanding and comparison during the programme.
+
+\noindent\emph{AI assistance.} OpenAI Codex assisted with the citation review, editing and typesetting of this revision. OpenAI Codex developed the initial derivations, literature research, computations, formal proofs and drafting; a separate OpenAI assistant rebuilt the proofs, developed the all-minimizer extension and the sharp all-cardinality asymptotic proofs, formalized and checked them against the underlying statements. Google Gemini Neon High AI provided separate adversarial reviews, suggested the sharper search bound and contributed to developing and independently checking the asymptotic argument and its literature context. Its assessment is not Lean verification or human peer review. The accompanying literature report records the searches and their limitations.
 
 \begingroup
 \small
@@ -716,6 +720,7 @@ Ali Reza Motavalli initiated and scoped the research programme and reports revie
 \bibitem{yamada} A. Yamada, \href{https://doi.org/10.7153/oam-2024-18-43}{\emph{Oppenheim--Schur's inequality and RKHS}}, Operators and Matrices 18 (2024), 711--733.
 \bibitem{zyc} X. Zhang, Z.-P. Yang and C.-G. Cao, \href{https://dml.cz/dmlcz/107840}{\emph{Matrix inequalities involving the Khatri--Rao product}}, Archivum Mathematicum 38 (2002), 265--272.
 \bibitem{bl} B. Bollob\'as and I. Leader, \href{https://doi.org/10.1007/BF01275667}{\emph{Edge-isoperimetric inequalities in the grid}}, Combinatorica 11 (1991), 299--314.
+\bibitem{expandedcube} A. R. Motavalli, \href{https://github.com/alirezmota-zo/squarefree-gcd-determinants/blob/7798b9e6d980e6a9dda38d3f9702ec03b26139d3/PrimeCube.pdf}{\emph{Extremal normalized GCD determinants: binary order and unrestricted prime asymptotics}}, expanded manuscript, 24 December 2026.
 \end{thebibliography}
 \endgroup
 \end{document}
